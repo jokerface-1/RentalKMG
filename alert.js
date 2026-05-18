@@ -5,20 +5,23 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const  __dirname = dirname(fileURLToPath(import.meta.url))
 import pg from "pg"
-
-export function alert(app) {
+import dotenv from "dotenv"
+export async function alert(app) {
 
 app.use(bodyParser.urlencoded({extended:true}));
 app.use(express.static("public"))
 
+
+dotenv.config()
+
 const db = new pg.Client({
-    user:"postgres",
-    host:"localhost",
-    database:"RentalManagement",
-    password:"jokerface",
-    port:5432,
-});
-db.connect();
+    connectionString: process.env.DATABASE_URL,
+    ssl:{
+        rejectUnauthorized:false
+    }
+})
+
+await db.connect()
 app.get("/alert", async (req, res)=>{
     async function checkDate(date){
         const today  = new Date();
@@ -27,7 +30,7 @@ app.get("/alert", async (req, res)=>{
         const format  = tomorrow.toDateString()
         console.log(format)
         const except = tomorrow
-        const query = await db.query("select * from booking where exceptedreterun=$1", [except])
+        const query = await db.query("select * from booking where expectedreturn=$1", [except])
         res.render("alert.ejs", {alerts:query.rows})
     
 }

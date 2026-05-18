@@ -6,20 +6,22 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const  __dirname = dirname(fileURLToPath(import.meta.url))
 import pg from "pg"
+import dotenv from "dotenv"
 
-
-export function booking(app){
+export async function booking(app){
 app.use(bodyParser.urlencoded({extended:true}));
 app.use(express.static("public"))
 
+dotenv.config()
+
 const db = new pg.Client({
-    user:"postgres",
-    host:"localhost",
-    database:"RentalManagement",
-    password:"jokerface",
-    port:5432,
-});
-db.connect();
+    connectionString: process.env.DATABASE_URL,
+    ssl:{
+        rejectUnauthorized:false
+    }
+})
+
+await db.connect()
 app.get("/booking", (req, res)=>{
     res.render("booking.ejs")
 })
@@ -34,7 +36,7 @@ app.post("/booking",async (req, res)=>{
     const status = req.body['status']
     const bookingId = randomInt(1, 1000)
     const phone = req.body['phone']
-    await db.query("INSERT INTO booking(customerName, bookingdate, exceptedreterun, advancecamount, transportrequired, loadingcharges, status, bookingid, phone) VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9)", [customerName, bookingdate, expectedReturn, advanceAmount, transportRequired, loadingCharges, status, bookingId, phone], (err, respo)=>{
+    await db.query("INSERT INTO booking(customerName, bookingdate, expectedreturn, advanceamount, transportrequired, loadingcharges, status, bookingid, phone) VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9)", [customerName, bookingdate, expectedReturn, advanceAmount, transportRequired, loadingCharges, status, bookingId, phone], (err, respo)=>{
         if(err){
             console.log(err)
         }

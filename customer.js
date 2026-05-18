@@ -6,17 +6,19 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const  __dirname = dirname(fileURLToPath(import.meta.url))
 import pg from "pg"
+import dotenv from "dotenv"
 
+export async function customer(app) {
+dotenv.config()
 
-export function customer(app) {
-    const db = new pg.Client({
-    user:"postgres",
-    host:"localhost",
-    database:"RentalManagement",
-    password:"jokerface",
-    port:5432,
-});
-db.connect();
+const db = new pg.Client({
+    connectionString: process.env.DATABASE_URL,
+    ssl:{
+        rejectUnauthorized:false
+    }
+})
+
+await db.connect()
 app.get("/customers", async (req, res)=>{
     const query = await db.query("select * from customer")
     const data = query.rows

@@ -7,20 +7,22 @@ const  __dirname = dirname(fileURLToPath(import.meta.url))
 import pg from "pg"
 import PDFDocument from "pdfkit";
 import fs from 'fs'
-
-export function bill(app){
+import dotenv from "dotenv"
+export async function bill(app){
     //const app = express()
     // app.use(bodyParser.urlencoded({extended:true}));
     // app.use(express.static("public"))
    
-    const db = new pg.Client({
-        user:"postgres",
-        host:"localhost",
-        database:"RentalManagement",
-        password:"jokerface",
-        port:5432,
-    });
-    db.connect();
+dotenv.config()
+
+const db = new pg.Client({
+    connectionString: process.env.DATABASE_URL,
+    ssl:{
+        rejectUnauthorized:false
+    }
+})
+
+await db.connect()
     app.get("/bill", (req, res)=>{
         res.render("billing.ejs")
     })

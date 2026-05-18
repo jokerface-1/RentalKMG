@@ -9,8 +9,8 @@ import { randomInt } from "node:crypto";
 import session from "express-session";
 import passport from "passport";
 import { Strategy } from "passport-local";
-
-export function login(app){
+import dotenv from "dotenv"
+export async function login(app){
 //const app = express()
 app.use(bodyParser.urlencoded({extended:true}));
 app.use(express.static("public"))
@@ -22,17 +22,18 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-const db = new pg.Client({
-    user:"postgres",
-    host:"localhost",
-    database:"RentalManagement",
-    password:"jokerface",
-    port:5432,
-});
+dotenv.config()
 
+const db = new pg.Client({
+    connectionString: process.env.DATABASE_URL,
+    ssl:{
+        rejectUnauthorized:false
+    }
+})
+
+await db.connect()
 const saltRounds = 10;
 
-db.connect()
 db.query("select * from users", (err, res)=>{
     if(err){
         console.log(err)
