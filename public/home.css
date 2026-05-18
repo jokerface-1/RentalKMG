@@ -1,0 +1,225 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    background:linear-gradient(-45deg,#020617,#0f172a,#1e3a8a,#2563eb);
+    background-size:400% 400%;
+    animation:gradientMove 12s ease infinite;
+}
+
+/* Animated Gradient */
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Dark Overlay */
+.overlay{
+    text-align:center;
+    padding:60px;
+    width:90%;
+    max-width:750px;
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+
+    animation:fadeUp 1.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Shine Animation */
+.overlay::before{
+    content:'';
+    position:absolute;
+    top:-120%;
+    left:-120%;
+    width:250%;
+    height:250%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.12),
+        transparent
+    );
+    transform:rotate(25deg);
+    animation:shine 7s linear infinite;
+}
+
+@keyframes shine{
+    0%{
+        transform:translateX(-100%) translateY(-100%) rotate(25deg);
+    }
+    100%{
+        transform:translateX(100%) translateY(100%) rotate(25deg);
+    }
+}
+
+/* Entrance Animation */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TITLE */
+.overlay h1{
+    color:white;
+    font-size:60px;
+    margin-bottom:20px;
+    line-height:1.2;
+    animation:textGlow 3s ease infinite alternate;
+}
+
+/* Glow Effect */
+@keyframes textGlow{
+    from{
+        text-shadow:0 0 10px rgba(255,255,255,0.2);
+    }
+    to{
+        text-shadow:0 0 25px rgba(37,99,235,0.8);
+    }
+}
+
+/* PARAGRAPH */
+.overlay p{
+    color:#dbeafe;
+    font-size:22px;
+    margin-bottom:40px;
+    line-height:1.5;
+}
+
+/* BUTTON CONTAINER */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* BUTTONS */
+.btn{
+    text-decoration:none;
+    padding:15px 40px;
+    border-radius:14px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.35s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* LOGIN BUTTON */
+.btn{
+    background:white;
+    color:#111827;
+    box-shadow:0 4px 20px rgba(255,255,255,0.2);
+}
+
+/* REGISTER BUTTON */
+.btn2{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    box-shadow:0 4px 20px rgba(37,99,235,0.4);
+}
+
+/* Hover Effects */
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+}
+
+.btn2:hover{
+    box-shadow:0 8px 30px rgba(37,99,235,0.6);
+}
+
+/* Floating Background Circles */
+.hero::before,
+.hero::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.07);
+    animation:float 8s ease-in-out infinite;
+}
+
+/* Circle 1 */
+.hero::before{
+    width:300px;
+    height:300px;
+    top:10%;
+    left:8%;
+}
+
+/* Circle 2 */
+.hero::after{
+    width:220px;
+    height:220px;
+    bottom:10%;
+    right:10%;
+    animation-delay:3s;
+}
+
+/* Float Animation */
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-25px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .overlay h1{
+        font-size:42px;
+    }
+
+    .overlay p{
+        font-size:18px;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Rental System</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/booking">Booking</a>
+        <a href="/customers">Customers</a>
+        <a href="/billing">Billing</a>
+        <a href="/alert">Alerts</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Dashboard</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Total Customers</h2>
+                <p>
+                    <%= totalCustomers || 0 %>
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Bookings</h2>
+                <p><%= totalBookings || 0 %></p>
+            </div>
+
+            <div class="card">
+                <h2>Alerts</h2>
+                <p><%= alerts || 0 %></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,45 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="responsivness.css">
+    <title>Login</title>
+    <link rel="stylesheet" href="/login.css">
 </head>
 <body>
-    <div class="login-container">
-       <form class="login-box" method="POST" action="/login">
-    <h2>Rental Login</h2>
 
-    <div class="input-group">
-      <input type="text" name="username" required>
-      <label>Username</label>
-    </div>
+<div class="center-box">
 
-    <div class="input-group">
-      <input type="password" name="password" required>
-      <label>Password</label>
-    </div>
+    <form action="/login" method="POST" class="form-box">
+        <h1>Login</h1>
 
-    <div class="input-group">
-      <select name="role" required>
-        <option value="" disabled selected hidden></option>
-        <option value="admin">Admin</option>
-        <option value="owner">Owner</option>
-        <option value="tenant">Tenant</option>
-      </select>
-      <label>Role</label>
-    </div>
-    <div class="input-group">
-      <input type="number" name="Id" required>
-      <label>ID</label>
-    </div>
+        <input type="text" name="username" placeholder="Username" required>
 
-    <button type="submit" class="login-btn">Login</button>
+        <input type="password" name="password" placeholder="Password" required>
 
-    <div class="footer-text">
-     
-    </div>
-  </form>
-    </div>
+        <select name="role">
+            <option>Admin</option>
+            <option>Employee</option>
+        </select>
+
+        <input type="number" name="Id" placeholder="Unique ID" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+</div>
+
 </body>
 </html>

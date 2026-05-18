@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing</title>
+    <link rel="stylesheet" href="/billing.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+    <h2>Rental System</h2>
+
+    <a href="/booking">Booking</a>
+    <a href="/customers">Customers</a>
+    <a href="/billing">Billing</a>
+    <a href="/alert">Alerts</a>
+</div>
+
+<div class="main">
+
+<h1>Generate Bill</h1>
+
+<form action="/bill" method="POST" class="form-box">
+
+    <input type="number" name="phone" placeholder="Customer Phone">
+
+    <button type="submit">Generate PDF Bill</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -6,11 +6,21 @@ const  __dirname = dirname(fileURLToPath(import.meta.url))
 import pg from "pg"
 import bcrypt from "bcrypt"
 import { randomInt } from "node:crypto";
+import session from "express-session";
+import passport from "passport";
+import { Strategy } from "passport-local";
 
-
-const app = express();
+export function login(app){
+//const app = express()
 app.use(bodyParser.urlencoded({extended:true}));
 app.use(express.static("public"))
+app.use(session({
+    secret:"Nothing",
+    resave:false,
+    saveUninitialized:true,
+}))
+app.use(passport.initialize());
+app.use(passport.session());
 
 const db = new pg.Client({
     user:"postgres",
@@ -74,35 +84,38 @@ app.get("/login", (req, res)=>{
 })
 
 
-app.post("/login", async (req, res)=>{
-        const username = req.body['username']
-        const password = req.body['password']
-        const role = req.body['role']
-        const Id = req.body['Id']
-        try{
-            const result = await db.query("select * from users where unique_id=$1", [Id])
-            result.rows.forEach(e => {
-                console.log(e.password)
-                if(result.rows.length>0){
-                    const user = result.rows[0];
-                    const pass = user.password
-                    console.log(bcrypt.compareSync(password, pass)) 
-                    if(bcrypt.compareSync(password, pass) && user.role === "admin"){
-                        res.render(__dirname + "/views/admin.ejs")
-                    }
-                    else if(bcrypt.compareSync(password, pass) && role === user.role){
-                        console.log("welcome employees!")
-                    }
-                    else{
-                        console.log("u are not a admin")
-                    }               
-            }
-            });
-}
-catch(err){
-    console.log(err)
+ app.post("/login", async (req, res)=>{
+         const username = req.body['username']
+         const password = req.body['password']
+         const role = req.body['role']
+         const Id = req.body['Id']
+         try{
+             const result = await db.query("select * from users where unique_id=$1", [Id])
+             result.rows.forEach(async e => {
+                 console.log(e.password)
+                 if(result.rows.length>0){
+                     const user = result.rows[0];
+                     const pass = user.password
+                     console.log(bcrypt.compareSync(password, pass)) 
+                     if(bcrypt.compareSync(password, pass) && user.role === "Admin"){
+                        const customersdata = await db.query("select * from customer")
+                        const customerCount = customersdata.rowCount
+                        const book = await db.query("select * from booking")
+                        const bookCount = book.rowCount
+                        
+                         res.render(__dirname + "/views/dashboard.ejs", {totalCustomers:customerCount, totalBookings:bookCount, alerts:0})
+                     }
+                     else if(bcrypt.compareSync(password, pass) && role === user.role){
+                         console.log("welcome employees!")
+                     }
+                     else{
+                         console.log("u are not a admin")
+                     }               
+             }
+             });
+ }
+ catch(err){
+     console.log(err)
 }})
-        
-app.listen(3000, ()=>{
-    console.log("Server running")
-})
+
+}

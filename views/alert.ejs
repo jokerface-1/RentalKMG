@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerts</title>
+    <link rel="stylesheet" href="/alert.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+    <h2>Rental System</h2>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/booking">Booking</a>
+    <a href="/customers">Customers</a>
+    <a href="/billing">Billing</a>
+    <a href="/alert">Alerts</a>
+</div>
+
+<div class="main">
+
+<h1>Return Alerts</h1>
+
+<div class="alert-container">
+
+<% if(alerts){ %>
+
+<% alerts.forEach(alert => { %>
+
+<div class="alert-card">
+    <h2><%= alert.customername %></h2>
+    <p>Phone: <%= alert.phone %></p>
+    <p>Return Date: <%= alert.exceptedreterun %></p>
+</div>
+
+<% }) %>
+
+<% } %>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

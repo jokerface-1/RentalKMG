@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+    <link rel="stylesheet" href="/customer.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+    <h2>Rental System</h2>
+
+    <a href="/booking">Booking</a>
+    <a href="/customers">Customers</a>
+    <a href="/billing">Billing</a>
+    <a href="/alert">Alerts</a>
+</div>
+
+<div class="main">
+
+<h1>Customers</h1>
+
+<form action="/customer" method="POST" class="form-box">
+
+    <input type="text" name="customername" placeholder="Customer Name">
+
+    <input type="number" name="phone" placeholder="Phone Number">
+
+    <textarea name="address" placeholder="Address"></textarea>
+
+    <input type="text" name="site" placeholder="Location">
+
+    <button type="submit">Add Customer</button>
+
+</form>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Location</th>
+    </tr>
+
+  <% customers.forEach(e => { %>
+        <tr>
+
+        <td><%= e.name %></td>
+        <td><%= e.phone %></td>
+        <td><%= e.location %></td>
+        <td><%= e.address %></td>
+
+    </tr>
+    
+  <% }); %>
+
+
+
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

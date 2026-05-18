@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking</title>
+    <link rel="stylesheet" href="/booking.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+    <h2>Rental System</h2>
+
+    <a href="/booking">Booking</a>
+    <a href="/customers">Customers</a>
+    <a href="/billing">Billing</a>
+    <a href="/alert">Alerts</a>
+</div>
+
+<div class="main">
+
+<h1>Create Booking</h1>
+
+<form action="/booking" method="POST" class="form-box booking-form">
+
+    <input type="text" name="name" placeholder="Customer Name" required>
+
+    <input type="number" name="phone" placeholder="Phone Number" required>
+
+    <label>Expected Return Date</label>
+    <input type="date" name="return" required>
+
+    <input type="number" name="advance" placeholder="Advance Amount">
+
+    <select name="transport">
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <input type="number" name="loading" placeholder="Loading Charges">
+
+    <select name="status">
+        <option>Booked</option>
+        <option>Returned</option>
+    </select>
+
+    <button type="submit">Create Booking</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
