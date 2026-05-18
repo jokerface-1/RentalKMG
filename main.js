@@ -10,7 +10,7 @@ import { booking } from "./booking.js";
 import { login } from "./index.js";
 import { bill } from "./billing.js";
 import {customer} from "./customer.js"
-import {dotenv} from "dotenv"
+import dotenv from "dotenv"
 dotenv.config()
 
 const db = new pg.Client({
